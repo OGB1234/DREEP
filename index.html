@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7055ed">
+<title>DREEP | Premium Gadgets & Technology</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/extra-styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">DREEP<span>.</span></a>
+  <nav><a href="#shop">Shop</a><a href="#locations">Locations</a><a href="#track">Track Order</a><a href="#footer">Contact</a></nav>
+  <div class="top-actions">
+    <button class="ghost" id="accountBtn">Sign in</button>
+    <button class="primary" id="cartBtn">Bag <b id="cartCount">0</b></button>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <span class="eyebrow">WELCOME TO DREEP</span>
+    <h1>Technology meets<br><em>your lifestyle.</em></h1>
+    <p>Discover smartphones, headphones, smartwatches, gaming equipment and everyday accessories.</p>
+    <a href="#shop" class="primary link-button">Shop now ↗</a>
+    <div class="trust">Secure payments · Nationwide delivery · Real products</div>
+  </div>
+  <div class="hero-art"><div class="orb">D.</div><div class="float f1">🎧</div><div class="float f2">📱</div><div class="float f3">⌚</div></div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-head">
+    <div><span class="eyebrow">OUR COLLECTION</span><h2>Explore gadgets.</h2></div>
+    <span id="resultCount"></span>
+  </div>
+  <div class="filters">
+    <input id="search" placeholder="Search phones, gadgets and accessories...">
+    <select id="category"><option>All</option><option>Phones</option><option>Audio</option><option>Accessories</option><option>Smartwatches</option><option>Gaming</option></select>
+    <select id="sort"><option value="featured">Featured</option><option value="price_asc">Lowest price</option><option value="price_desc">Highest price</option></select>
+  </div>
+  <div id="products" class="product-grid"></div>
+</section>
+
+<section class="section" id="locations">
+  <div class="section-head"><div>
+    <span class="eyebrow">WE DELIVER ACROSS NIGERIA</span>
+    <h2>Where are you shopping from?</h2>
+    <p>Select your state to view your delivery charge.</p>
+  </div></div>
+  <div class="location-card">
+    <div><label for="locationState">Your state</label><select id="locationState"><option value="">Choose your state</option></select></div>
+    <div><label for="locationCity">Your city</label><input id="locationCity" placeholder="Enter your city"></div>
+    <button class="primary" id="locationCheck">Check delivery</button>
+    <div id="locationResult"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><span class="eyebrow">COMPLETE YOUR SETUP</span><h2>You might also like.</h2></div></div>
+  <div id="upsells" class="product-grid"></div>
+</section>
+
+<section class="section" id="track">
+  <div class="track-card">
+    <div><span class="eyebrow">ORDER UPDATES</span><h2>Your order, your updates.</h2><p>Follow your DREEP delivery using your order reference.</p></div>
+    <form id="trackForm"><input name="id" placeholder="Enter order reference" required><button class="primary">Track order</button></form>
+    <div id="trackResult"></div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div><span class="eyebrow">DREEP NEWSLETTER</span><h2>Stay connected.</h2><p>New arrivals, product updates and exclusive offers.</p></div>
+  <form id="newsletterForm">
+    <label>Email address</label>
+    <div class="inline-form"><input type="email" id="newsletterEmail" required><button class="primary">Subscribe</button></div>
+  </form>
+</section>
+</main>
+
+<footer id="footer">
+  <a class="brand inverse" href="/">DREEP<span>.</span></a>
+  <p>Gadgets. Good vibes. Everyday.</p>
+  <p>Customer support: support@dreep.com</p>
+  <small>© <span id="year"></span> DREEP. All rights reserved.</small>
+  <a href="#admin" class="admin-link">Administration</a>
+</footer>
+<div id="toast"></div>
+
+<div class="overlay" id="cartPanel"><section class="drawer">
+  <div class="drawer-head"><h2>Your shopping bag</h2><button data-close>✕</button></div>
+  <div id="cartLines"></div>
+  <div class="cart-foot">
+    <div class="total"><span>Subtotal</span><b id="cartTotal">₦0</b></div>
+    <button id="checkoutBtn" class="primary wide">Proceed to checkout →</button>
+  </div>
+</section></div>
+
+<div class="overlay" id="authPanel"><section class="dialog">
+  <div class="drawer-head"><h2 id="authTitle">Welcome back</h2><button data-close>✕</button></div>
+  <form id="authForm">
+    <div id="registerFields" hidden>
+      <label>Full name <input name="name"></label>
+      <label>Phone number <input name="phone"></label>
+    </div>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Password <input name="password" type="password" minlength="10" required></label>
+    <button class="primary wide">Continue</button>
+  </form>
+  <button id="authSwitch" class="text-btn">Create an account</button>
+</section></div>
+
+<div class="overlay" id="checkoutPanel"><section class="dialog">
+  <div class="drawer-head"><h2>Secure checkout</h2><button data-close>✕</button></div>
+  <div class="checkout-summary">
+    <div><span>Items</span><b id="checkoutSubtotal">₦0</b></div>
+    <div><span>Delivery</span><b id="checkoutShipping">Select location</b></div>
+    <div class="checkout-total"><span>Total</span><b id="checkoutGrandTotal">₦0</b></div>
+  </div>
+  <form id="checkoutForm">
+    <label>Delivery address <textarea name="address" required minlength="8"></textarea></label>
+    <label>State <select name="state" id="checkoutState" required><option value="">Select state</option></select></label>
+    <label>City <input name="city" required></label>
+    <label>Phone number <input name="phone" required></label>
+    <label>Additional delivery instructions <textarea name="notes"></textarea></label>
+    <button class="primary wide" id="payButton">Pay securely with Paystack →</button>
+  </form>
+  <p class="muted tiny">Payments are processed securely by Paystack. DREEP does not store your card details.</p>
+</section></div>
+
+<div class="overlay" id="adminPanel"><section class="dialog admin-dialog">
+  <div class="drawer-head"><h2>DREEP Administration</h2><button data-close>✕</button></div>
+  <div id="adminContent"><p>Administrator sign-in required.</p><button class="primary" id="adminLoginBtn">Sign in</button></div>
+</section></div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

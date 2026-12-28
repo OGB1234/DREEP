@@ -1,0 +1,44 @@
+/* Loads after styles.css */
+.location-card,.track-card{background:white;border:1px solid #ece9f5;border-radius:20px;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end}
+.location-card label,.track-card label{display:block;font-weight:700;font-size:13px;margin-bottom:8px}
+.location-card input,.location-card select,.track-card input{width:100%;padding:14px;border:1px solid #ece9f5;border-radius:10px}
+.location-result{grid-column:1/-1;background:#f1edff;padding:20px;border-radius:14px;color:#7055ed}
+.location-result h2{font-size:30px;margin:8px 0}
+.location-result p{color:#555}
+.track-card{grid-template-columns:1fr;background:#fff0f5}
+.track-card form{display:flex;gap:10px}
+.track-card form input{flex:1}
+.tracking-card{background:white;border-radius:15px;padding:20px;margin-top:15px;overflow:hidden}
+.tracking-progress{display:flex;justify-content:space-between;gap:10px;margin:30px 0}
+.tracking-progress div{flex:1;text-align:center;color:#aaa}
+.tracking-progress span{display:block;font-size:25px;margin-bottom:8px}
+.tracking-progress .completed{color:#7055ed;font-weight:800}
+.tracking-progress small{font-size:10px;text-transform:capitalize}
+.checkout-summary{background:#f5f2ff;border-radius:13px;padding:16px;margin-bottom:20px}
+.checkout-summary div{display:flex;justify-content:space-between;padding:8px 0}
+.checkout-summary .checkout-total{border-top:1px solid #ddd6ff;margin-top:8px;padding-top:15px;font-size:18px;font-weight:800}
+.admin-dialog{width:min(950px,95%)}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ece9f5;padding-bottom:15px;margin-bottom:20px}
+.admin-tabs button{border:0;border-radius:9px;background:#f0edff;color:#7055ed;padding:11px 15px;font-weight:800}
+.admin-tabs button:hover{background:#7055ed;color:white}
+.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:25px}
+.admin-stat{background:#f1edff;border-radius:13px;padding:20px;color:#77748b;font-size:12px}
+.admin-stat b{display:block;color:#7055ed;font-size:25px;margin-top:10px}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px;background:white;border:1px solid #ece9f5;border-radius:12px;margin-bottom:10px}
+.admin-row p{margin:5px 0}
+.admin-row button{background:#7055ed;color:white;border:0;padding:10px 14px;border-radius:9px;font-weight:700}
+#adminWorkspace{padding:15px 0}
+.admin-link{display:inline-block;margin-top:15px;color:#c5baff;font-size:12px}
+.product-photo{background:#f5f2ff;height:210px;padding:12px;display:grid;place-items:center}
+.product-photo img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.category-label{display:inline-block;color:#7055ed;font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#211e35;color:white;padding:14px 22px;border-radius:12px;z-index:100;display:none;max-width:90%;text-align:center}
+#toast.show{display:block}
+@media(max-width:700px){
+  .location-card{grid-template-columns:1fr}
+  .admin-grid{grid-template-columns:repeat(2,1fr)}
+  .admin-row{flex-direction:column;align-items:flex-start}
+  .track-card form{flex-direction:column}
+  .tracking-progress{flex-wrap:wrap}
+  .tracking-progress div{min-width:28%}
+}
